@@ -1,0 +1,19 @@
+{
+  "name": "@farryq/helmlint",
+  "version": "0.1.0",
+  "description": "Zero-dependency local Helm Chart (Chart.yaml, values.yaml & templates) security & best-practice auditor — catches :latest tags, plaintext secrets, deprecated K8s APIs, unquoted templates & root containers in CI.",
+  "type": "module",
+  "license": "MIT",
+  "author": "farryq",
+  "repository": { "type": "git", "url": "https://github.com/farryq/helmlint.git" },
+  "homepage": "https://github.com/farryq/helmlint#readme",
+  "bugs": { "url": "https://github.com/farryq/helmlint/issues" },
+  "keywords": ["helm", "kubernetes", "k8s", "charts", "devops", "devsecops", "sarif", "linter", "cli"],
+  "bin": { "helmlint": "./dist/cli.js" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=18.0.0" },
+  "scripts": { "build": "tsup", "typecheck": "tsc --noEmit", "test": "vitest run" },
+  "devDependencies": { "@types/node": "^22.10.2", "tsup": "^8.3.5", "typescript": "^5.7.2", "vitest": "^3.0.4" }
+}

@@ -23,3 +23,20 @@ npx @farryq/helmlint . --baseline .helmlint-baseline.json --fail-on high --markd
 ```
 
 Supports optional `.helmlintrc.json` config (`ignoreRules`, `failOn`, `baseline`).
+
+## Inline Suppression & GitHub Action (v0.3.0)
+
+Silence vetted exceptions right at the line of code:
+```text
+// helmlint-disable-next-line RULE_ID
+# helmlint-disable-line
+```
+
+Write reports cleanly to disk with `--output report.sarif`, or use directly in GitHub Actions:
+```yaml
+- uses: farryq/helmlint@v0.3.0
+  with:
+    path: .
+    fail-on: high
+    sarif-file: helmlint.sarif
+```

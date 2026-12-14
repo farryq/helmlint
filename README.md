@@ -11,3 +11,15 @@ npx @farryq/helmlint charts/ --sarif > helmlint.sarif
 
 ## License
 MIT
+
+## CI Baseline Diffing & PR Markdown (v0.2.0)
+
+```bash
+# Snapshot existing findings once
+npx @farryq/helmlint . --save-baseline .helmlint-baseline.json
+
+# Fail PRs only on newly introduced issues + emit Markdown summary
+npx @farryq/helmlint . --baseline .helmlint-baseline.json --fail-on high --markdown
+```
+
+Supports optional `.helmlintrc.json` config (`ignoreRules`, `failOn`, `baseline`).

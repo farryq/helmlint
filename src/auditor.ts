@@ -107,6 +107,28 @@ export function lintHelmFile(content: string, fileLabel = "values.yaml"): Findin
         fix: "Set runAsNonRoot: true, privileged: false, and a non-zero runAsUser.",
       });
     }
+
+    if (base === "chart.yaml" && /^\s*version\s*:\s*['"]?(?:\*|[\^~]\d|x)/i.test(raw)) {
+      findings.push({
+        file: fileLabel,
+        line: lineNo,
+        rule: "HLM009-UNPINNED-CHART-DEP",
+        severity: "medium",
+        message: "Chart.yaml dependency uses a floating/wildcard version range, risking unexpected breaking upgrades.",
+        fix: 'Pin exact semver dependency versions (e.g. version: "12.4.1") in Chart.yaml.',
+      });
+    }
+
+    if (/\b(?:allowPrivilegeEscalation\s*:\s*true\b|hostNetwork\s*:\s*true\b)/.test(raw)) {
+      findings.push({
+        file: fileLabel,
+        line: lineNo,
+        rule: "HLM010-HOST-OR-PRIVESC",
+        severity: "critical",
+        message: "Helm manifest enables allowPrivilegeEscalation: true or hostNetwork: true.",
+        fix: "Set allowPrivilegeEscalation: false and disable hostNetwork.",
+      });
+    }
   });
 
   if (/kind:\s*Deployment\b/.test(content) && /configMapRef|secretRef/.test(content) && !/checksum\//.test(content)) {

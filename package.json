@@ -1,6 +1,6 @@
 {
   "name": "@farryq/helmlint",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Zero-dependency local Helm Chart (Chart.yaml, values.yaml & templates) security & best-practice auditor — catches :latest tags, plaintext secrets, deprecated K8s APIs, unquoted templates & root containers in CI.",
   "type": "module",
   "license": "MIT",
